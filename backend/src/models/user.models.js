@@ -16,5 +16,14 @@ const productSchema = new mongoose.Schema({
         type: String ,
 
     },
-    
-})
+
+},
+{
+    timestamps: true
+}
+)
+
+const product = mongoose.model("product", productSchema)
+
+
+export default product
