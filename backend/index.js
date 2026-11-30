@@ -1,11 +1,13 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import { MongoClient } from 'mongodb';
+import mongoose from "mongoose";
+import productRoute from "./src/routes/user.route"
 const app = express();
 const port = process.env.PORT;
 app.use(cors());
 app.use(express.json());
+app.use("/api", productRoute)
 
 const users = [
   {
@@ -55,6 +57,17 @@ app.get("/users", (req, res) => {
   res.json(users);
 });
 
-app.listen(port, () => {
+mongoose.connect(process.env.MONGODB_URL)
+.then(()=>{
+  console.log("MongoDB Connected");
+
+  app.listen(port, () => {
   console.log("server is running");
 });
+})
+.catch((err)=>{
+  console.error("MongoDB connection error:", err.massage)
+});
+
+
+
